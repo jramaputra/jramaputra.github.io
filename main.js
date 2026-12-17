@@ -745,6 +745,12 @@
     document.addEventListener('visibilitychange', go); label(); pose(RING + 1, 0);
   })();
 
+  /* ---------- Section links: keep the address clean, so a copied link opens at the top ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    setTimeout(function () { try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {} }, 0);
+  });
+
   /* ---------- Stories ---------- */
   var opener = null;
   function openStory(id, from) { var d = document.getElementById('story-' + id); if (!d || d.open) return; opener = from || null; d.showModal(); $('.story__in', d).scrollTop = 0; try { history.replaceState(null, '', '#story-' + id); } catch (e) {} }
